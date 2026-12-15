@@ -74,3 +74,12 @@ def test_f1_harmonic_mean():
 
 def test_f1_zero():
     assert ml_utils.f1(0, 0) == 0.0
+
+
+def test_ticket_cli_no_input(capsys):
+    assert tickets.main([]) == 1
+    assert "Usage:" in capsys.readouterr().err
+
+
+def test_clean_customers_missing_speed(customers):
+    assert customers["avg_speed_mbps"].isna().sum() == 31
