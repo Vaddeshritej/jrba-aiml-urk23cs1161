@@ -53,3 +53,7 @@ def test_scaler_training_only():
     assert len(b) == 10
     assert sum(d) == 3
     assert a.mean(axis=0).tolist() == pytest.approx([0, 0], abs=1e-6)
+
+
+def test_confusion_counts():
+    assert ml_utils.confusion_counts([1,0,1,1,0,0,1,0], [1,0,0,1,1,0,0,0]) == (3,1,2,2)
