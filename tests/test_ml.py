@@ -35,3 +35,11 @@ def test_baseline_model(customers):
 
 def test_threshold_custom_value():
     assert ml_utils.apply_threshold([0.3, 0.29], 0.3) == [1, 0]
+
+def test_encode_labels_normalization():
+    assert ml_utils.encode_labels(["Yes", " no ", "YES", "No"]) == [1, 0, 1, 0]
+
+
+def test_encode_labels_invalid():
+    with pytest.raises(KeyError):
+        ml_utils.encode_labels(["maybe"])
