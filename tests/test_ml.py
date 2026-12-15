@@ -57,3 +57,11 @@ def test_scaler_training_only():
 
 def test_confusion_counts():
     assert ml_utils.confusion_counts([1,0,1,1,0,0,1,0], [1,0,0,1,1,0,0,0]) == (3,1,2,2)
+
+
+def test_precision_recall_normal():
+    assert ml_utils.precision_recall([1,0,1,1,0,0,1,0], [1,0,0,1,1,0,0,0]) == (0.667,0.5)
+
+
+def test_precision_recall_zero_division():
+    assert ml_utils.precision_recall([1,1,0], [0,0,0]) == (0.0,0.0)
