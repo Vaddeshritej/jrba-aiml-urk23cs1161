@@ -1,0 +1,8 @@
+Bug Fix Summary
+#	Function	What goes wrong	Cause in the code	Fix	How I found it
+1	apply_threshold	A probability exactly equal to the threshold was being labelled non-churn.	The check used > rather than >=.	Switched the comparison to >=.	A test with a probability of 0.5 returned 0 when it should have returned 1.
+2	encode_labels	Labels with capital letters or stray spaces were not being recognized.	The dictionary lookup used the raw input without cleaning it first.	Applied strip() and lower() to the label before the lookup.	I tried Yes, YES and a few labels with extra spaces.
+3	split_and_scale	Test data was influencing the training process (data leakage).	StandardScaler was fitted on the full dataset before the split.	Split first, then fitted the scaler on X_train only.	I reread the order of operations and checked that the scaled training data had a mean near zero.
+4	confusion_counts	The false positive and false negative counts came out wrong.	The FP and FN counters were swapped.	Put each counter back under its correct condition.	I compared the output against confusion counts worked out by hand.
+5	precision_recall	The function crashed whenever a denominator was zero.	It divided without checking the denominator first.	Added a separate zero check for each denominator, returning 0.0 in that case.	I tested a case where the model predicted every customer as non-churn.
+6	f1	The F1 score was calculated incorrectly.	It used the arithmetic mean instead of the harmonic mean.	Replaced it with 2 * precision * recall / (precision + recall).	I compared the result against the expected harmonic mean.
